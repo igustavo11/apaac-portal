@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+/*
+ * Tokens do design system (design-system/portal-da-transparencia/MASTER.md).
+ * Componentes usam só tokens semânticos, nunca hex solto.
+ */
+:root {
+  /* Cores medidas na logo: índigo #4C3E95. Tema claro apenas: fundo branco e
+     o índigo como única cor de destaque, em texto, botões, linhas e rodapé. */
+  --background: #ffffff;
+  --foreground: #1e1b3a;
+  --card: #ffffff;
+  --muted: #f6f5fb;
+  --muted-foreground: #4f4b6b;
+  --border: #e2dff0;
+  --input: #756f9a; /* borda de campos: >= 3:1 (WCAG 1.4.11) */
+  --primary: #4c3e95; /* índigo da logo */
+  --primary-strong: #4c3e95; /* texto, links e botões (8,8:1 com branco) */
+  --on-primary-strong: #ffffff;
+  --accent: #4c3e95; /* única cor de destaque: o índigo da logo */
+  --on-accent: #ffffff;
+  --soft-accent: #ffffff; /* cartões brancos, separados por borda */
+  --on-soft-accent: #1e1b3a;
+  --ring: #4c3e95;
+  --track: #ece9f6;
+  --deep: #4c3e95; /* barra de navegação e hero: índigo sólido, como a AFECC faz com o rosa */
+  --deep-dark: #2b2259;
+  --on-deep: #ffffff;
+  --on-deep-muted: #e3defa;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-on-primary-strong: var(--on-primary-strong);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-soft-accent: var(--soft-accent);
+  --color-on-soft-accent: var(--on-soft-accent);
+  --color-ring: var(--ring);
+  --color-track: var(--track);
+  --color-deep: var(--deep);
+  --color-deep-dark: var(--deep-dark);
+  --color-on-deep: var(--on-deep);
+  --color-on-deep-muted: var(--on-deep-muted);
+  --font-sans: var(--font-raleway), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-work), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Escala de raios única: tudo "redondo", sem valores soltos. */
+@theme {
+  --radius-sm: 12px; /* inputs, chips */
+  --radius-md: 20px; /* cards internos */
+  --radius-lg: 28px; /* seções */
+  --radius-xl: 40px; /* hero */
+  --shadow-soft: 0 8px 30px rgb(76 62 149 / 0.12);
+}
+
+@layer base {
+  html {
+    font-size: 106.25%; /* 17px: base confortável para leitura */
+    scroll-behavior: smooth;
+    scroll-padding-top: 1.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    /* Raleway usa números "de texto" por padrão; em valores em reais queremos alinhados. */
+    font-variant-numeric: lining-nums;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  a,
+  button,
+  summary,
+  select,
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+}
+
+/* Séries de dados: só tons do índigo da logo, do mais escuro ao mais claro.
+   O significado vem sempre do rótulo ao lado; a cor é reforço. */
+:root {
+  --series-1: #2b2259;
+  --series-2: #4c3e95;
+  --series-3: #6d61b8;
+  --series-4: #9086cf;
+  --series-5: #b5aee0;
+  --series-6: #d6d2ee;
+}

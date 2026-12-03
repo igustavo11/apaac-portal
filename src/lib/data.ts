@@ -16,7 +16,7 @@ export const org = {
   address:
     "Avenida Governador Lindenberg, nº 610, Centro, Linhares-ES, CEP 29.900-020",
   email: "apaclinhares@gmail.com",
-  phones: ["(27) 3150-0891", "(27) 9526-5798"],
+  phones: ["(27) 3150-0891", "(27) 99526-5798"],
   /** WhatsApp divulgado no portfólio 2025 e no Instagram. */
   whatsapp: {
     label: "(27) 99858-1777",
